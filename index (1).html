@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BORACELL — BMW</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="ls-left">
+    <div class="ls-car-bg"></div>
+    <div class="ls-overlay"></div>
+    <div class="ls-slash"></div>
+    <div class="ls-logo">
+      <svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="4" fill="#cc1c1c"/><rect x="9" y="22" width="4" height="10" rx="1" fill="white"/><rect x="15" y="16" width="4" height="16" rx="1" fill="white"/><rect x="21" y="10" width="4" height="22" rx="1" fill="white"/><path d="M27 10L32 10L32 18M32 10L25 17" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="ls-logo-text">Borcelle</span>
+    </div>
+    <div class="ls-content">
+      <div class="ls-brand-title">BORACELL</div>
+      <div class="ls-brand-sub">Gestión de servicios y control de ventas automotrices</div>
+    </div>
+    <div class="ls-meta">
+      <div><div class="ls-meta-label">Presented by</div><div class="ls-meta-val">Equipo 10</div></div>
+      <div><div class="ls-meta-label">Date</div><div class="ls-meta-val">July 21st, 2029</div></div>
+    </div>
+  </div>
+  <div class="ls-right">
+    <div class="ls-right-logo">
+      <svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="4" fill="#cc1c1c"/><rect x="9" y="22" width="4" height="10" rx="1" fill="white"/><rect x="15" y="16" width="4" height="16" rx="1" fill="white"/><rect x="21" y="10" width="4" height="22" rx="1" fill="white"/><path d="M27 10L32 10L32 18M32 10L25 17" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="ls-right-logo-text">Borcelle</span>
+    </div>
+    <div class="ls-form-title">Acceder a Boracell</div>
+    <div class="ls-form-sub">Ingresa tus datos para acceder al catálogo.</div>
+    <form id="login-form" novalidate>
+      <div class="fg">
+        <label class="fl">Nombre completo</label>
+        <input class="fi" type="text" id="l-name" placeholder="Tu nombre">
+        <div class="fe" id="e-name">Campo requerido.</div>
+      </div>
+      <div class="fg">
+        <label class="fl">Correo electrónico</label>
+        <input class="fi" type="email" id="l-email" placeholder="correo@ejemplo.com">
+        <div class="fe" id="e-email">Correo inválido.</div>
+      </div>
+      <div class="privacy-box">
+        <label class="privacy-check">
+          <input type="checkbox" id="l-priv">
+          <span class="privacy-label">He leído y acepto el <a href="#" onclick="return false">Aviso de Privacidad</a> y los <a href="#" onclick="return false">Términos y Condiciones</a> de Boracell.</span>
+        </label>
+        <div class="fe" id="e-priv" style="margin-top:8px">Debes aceptar el aviso de privacidad.</div>
+      </div>
+      <button type="submit" class="btn-login">Ingresar al catálogo</button>
+      <div class="ls-divider"><div class="ls-divider-line"></div><span class="ls-divider-text">Nuevo cliente</span><div class="ls-divider-line"></div></div>
+      <div class="ls-wallet-note">Al registrarte recibirás automáticamente una <strong>cartera virtual de $950,000 MXN</strong>.</div>
+    </form>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+  <nav id="nav">
+    <div class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+      <svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="4" fill="#cc1c1c"/><rect x="9" y="22" width="4" height="10" rx="1" fill="white"/><rect x="15" y="16" width="4" height="16" rx="1" fill="white"/><rect x="21" y="10" width="4" height="22" rx="1" fill="white"/><path d="M27 10L32 10L32 18M32 10L25 17" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="nav-logo-text">Borcelle</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#cars" data-es="Catálogo" data-en="Catalog">Catálogo</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="btn-es" onclick="setLang('es')">ES</button>
+        <div class="lang-sep"></div>
+        <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+      <div class="wallet-pill" onclick="openCart()">
+        <span class="wp-label" data-es="Cartera" data-en="Wallet">Cartera</span>
+        <span class="wp-amt" id="wallet-display">$950,000 MXN</span>
+      </div>
+      <button class="btn-cart" onclick="openCart()">
+        <span data-es="Carrito" data-en="Cart">Carrito</span>
+        <span class="cart-badge" id="cart-count">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grad"></div>
+    <div class="hero-slash"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow" data-es="Distribuidor Certificado BMW — México" data-en="Certified BMW Dealer — Mexico">Distribuidor Certificado BMW — México</div>
+      <h1 class="hero-title">BORACELL</h1>
+      <p class="hero-sub" data-es="Gestión de servicios y control de ventas automotrices." data-en="Automotive sales management and service control.">Gestión de servicios y control de ventas automotrices.</p>
+      <div class="hero-meta">
+        <div><div class="hm-label" data-es="Presentado por" data-en="Presented by">Presentado por</div><div class="hm-val">Equipo 10</div></div>
+        <div><div class="hm-label">BMW · México</div><div class="hm-val" data-es="Región Noreste" data-en="Northeast Region">Región Noreste</div></div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn-hp" onclick="document.getElementById('cars').scrollIntoView({behavior:'smooth'})" data-es="Ver Catálogo" data-en="View Catalog">Ver Catálogo</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="brand-bar">
+    <span class="brand-bar-label" data-es="Marcas" data-en="Brands">Marcas</span>
+    <div class="brand-chip active">
+      <svg class="bmw-roundel" viewBox="0 0 72 72" fill="none">
+        <circle cx="36" cy="36" r="35.5" fill="#111" stroke="#333" stroke-width=".5"/>
+        <circle cx="36" cy="36" r="30" fill="white"/>
+        <path d="M36 36L36 7A29 29 0 0 0 7 36Z" fill="white"/>
+        <path d="M36 36L65 36A29 29 0 0 0 36 7Z" fill="#1c69d4"/>
+        <path d="M36 36L36 65A29 29 0 0 0 65 36Z" fill="white"/>
+        <path d="M36 36L7 36A29 29 0 0 0 36 65Z" fill="#1c69d4"/>
+        <circle cx="36" cy="36" r="29" fill="none" stroke="white" stroke-width="1.5"/>
+        <text x="36" y="13" text-anchor="middle" font-family="Helvetica Neue,sans-serif" font-size="7.5" font-weight="800" fill="white" letter-spacing="1.8">BMW</text>
+      </svg>
+      <span class="brand-chip-name">BMW</span>
+    </div>
+  </div>
+
+  <section class="section" id="cars">
+    <div class="section-header">
+      <div>
+        <div class="sec-eye" data-es="Catálogo 2024" data-en="2024 Catalog">Catálogo 2024</div>
+        <h2 class="sec-ttl" data-es="Vehículos BMW" data-en="BMW Vehicles">Vehículos BMW</h2>
+      </div>
+      <div class="sec-count" id="sec-count"></div>
+    </div>
+    <div class="v-list" id="v-list"></div>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="f-logo-wrap">
+          <svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="4" fill="#cc1c1c"/><rect x="9" y="22" width="4" height="10" rx="1" fill="white"/><rect x="15" y="16" width="4" height="16" rx="1" fill="white"/><rect x="21" y="10" width="4" height="22" rx="1" fill="white"/><path d="M27 10L32 10L32 18M32 10L25 17" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="f-logo-text">Borcelle · Boracell</span>
+        </div>
+        <div class="f-tagline" data-es="Distribuidor oficial BMW en México. Ventas y renta certificada región noreste." data-en="Official BMW dealer Mexico. Sales and certified rental northeast region.">Distribuidor oficial BMW en México. Ventas y renta certificada región noreste.</div>
+      </div>
+      <div class="f-col">
+        <h4 data-es="Navegación" data-en="Navigation">Navegación</h4>
+        <ul>
+          <li><a href="#cars" data-es="Catálogo" data-en="Catalog">Catálogo</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4 data-es="Servicios" data-en="Services">Servicios</h4>
+        <ul>
+          <li><a href="#" data-es="Compra" data-en="Purchase">Compra</a></li>
+          <li><a href="#" data-es="Renta diaria" data-en="Daily rental">Renta diaria</a></li>
+          <li><a href="#" data-es="Financiamiento" data-en="Financing">Financiamiento</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="f-copy" data-es="2025 Boracell Distribuciones S.A. de C.V." data-en="2025 Boracell Distribuciones S.A. de C.V.">2025 Boracell Distribuciones S.A. de C.V.</div>
+      <div class="f-legal">
+        <a href="#" data-es="Privacidad" data-en="Privacy">Privacidad</a>
+        <a href="#" data-es="Términos" data-en="Terms">Términos</a>
+        <a href="admin.html" class="f-admin-link">BRC</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- VEHICLE MODAL -->
+  <div class="overlay" id="modal-vehicle">
+    <div class="v-modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="m-layout">
+        <div class="m-photo" id="m-photo"></div>
+        <div class="m-content">
+          <div class="m-eyebrow">BMW — Boracell MX</div>
+          <h2 class="m-title" id="m-title"></h2>
+          <div class="m-subtitle" id="m-subtitle"></div>
+          <div class="m-desc" id="m-desc"></div>
+          <div class="m-section-label" id="m-specs-label">Especificaciones</div>
+          <div id="m-specs"></div>
+          <div class="m-section-label" id="m-color-label" style="margin-top:18px">Color disponible</div>
+          <div class="m-color-row" id="m-colors"></div>
+          <div class="m-price-row">
+            <div>
+              <div class="mprice-label" id="m-label-buy">Compra</div>
+              <div class="mprice-buy" id="m-pbuy"></div>
+              <div class="mprice-usd" id="m-pbuy-usd"></div>
+            </div>
+            <div style="text-align:right">
+              <div class="mprice-label" id="m-label-rent">Renta / día</div>
+              <div class="mprice-rent" id="m-prent"></div>
+              <div class="mprice-usd" id="m-prent-usd"></div>
+            </div>
+          </div>
+          <div class="m-actions">
+            <button class="ma-buy" id="ma-buy">Comprar</button>
+            <button class="ma-rent" id="ma-rent">Rentar</button>
+          </div>
+          <div class="m-units" id="m-units"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART -->
+  <div class="overlay" id="modal-cart">
+    <div class="cart-box">
+      <div class="cart-head">
+        <div class="cart-title">Carrito</div>
+        <button class="modal-close" style="position:static;border-radius:50%" onclick="closeCart()">✕</button>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-summary" id="cart-summary"></div>
+    </div>
+  </div>
+
+  <!-- ORDER -->
+  <div class="overlay" id="modal-order">
+    <div class="order-panel" id="op-content"></div>
+  </div>
+
+  <div class="toast" id="toast">
+    <div class="toast-title" id="toast-title"></div>
+    <div class="toast-msg" id="toast-msg"></div>
+  </div>
+
+</div>
+
+<script src="index.js"></script>
+</body>
+</html>
